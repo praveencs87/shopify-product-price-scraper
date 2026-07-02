@@ -1,0 +1,26 @@
+{
+    "title": "Shopify Product Price Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "storeUrls": {
+            "title": "Shopify Store URLs",
+            "type": "array",
+            "description": "List of Shopify store URLs to extract products from.",
+            "editor": "requestListSources",
+            "default": [{"url": "https://colourpop.com"}],
+            "prefill": [{"url": "https://colourpop.com"}]
+        },
+        "maxProductsPerStore": {
+            "title": "Max Products Per Store",
+            "type": "integer",
+            "description": "Maximum number of products to extract per store.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 50000,
+            "default": 1000,
+            "prefill": 1000
+        }
+    },
+    "required": ["storeUrls"]
+}
