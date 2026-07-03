@@ -1,3 +1,4 @@
+import { armKillSwitch, disarmKillSwitch } from './utils/timeoutManager.js';
 import { Actor } from 'apify';
 import { BasicCrawler, log } from 'crawlee';
 import { gotScraping } from 'got-scraping';
@@ -108,7 +109,9 @@ try {
     
     const initialRequests = normalizedStores.map(url => ({ url }));
     await crawler.addRequests(initialRequests);
+    armKillSwitch(crawler);
     await crawler.run();
+    disarmKillSwitch();
 
     log.info(`🎉 Finished! Extracted a total of ${totalProductsExtracted} products.`);
 } catch (error) {
